@@ -1,0 +1,87 @@
+[build-system]
+requires = ['setuptools>=68.0', 'wheel']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'omnieval'
+version = '0.1.0'
+description = 'OmniEval: A comprehensive Vision-Language Model evaluation and multimodal understanding framework with CLIP-based retrieval, visual reasoning, and benchmark suites'
+readme = 'README.md'
+requires-python = '>=3.11'
+license = {text = 'MIT'}
+authors = [
+    {name = 'Ren Baoqi'},
+]
+
+keywords = [
+    'multimodal', 'vision-language', 'vlm', 'clip', 'image-retrieval',
+    'visual-reasoning', 'evaluation', 'benchmark', 'cv', 'nlp',
+]
+
+classifiers = [
+    'Development Status :: 3 - Alpha',
+    'Intended Audience :: Developers',
+    'Intended Audience :: Science/Research',
+    'License :: OSI Approved :: MIT License',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Topic :: Scientific/Engineering :: Artificial Intelligence',
+    'Topic :: Scientific/Engineering :: Image Recognition',
+]
+
+dependencies = [
+    'numpy>=1.24',
+    'Pillow>=10.0',
+    'httpx>=0.25',
+    'rich>=13.0',
+    'pydantic>=2.0',
+]
+
+[project.optional-dependencies]
+all = [
+    'omnieval[clip]',
+    'omnieval[ui]',
+    'omnieval[dev]',
+]
+clip = ['sentence-transformers>=2.2']
+ui = ['streamlit>=1.28', 'plotly>=5.17', 'matplotlib>=3.7']
+dev = [
+    'pytest>=7.4',
+    'pytest-cov>=4.1',
+    'black>=23.0',
+    'isort>=5.12',
+    'ruff>=0.1',
+    'mypy>=1.6',
+]
+
+[project.urls]
+Homepage = 'https://github.com/your-username/omnieval'
+Repository = 'https://github.com/your-username/omnieval'
+
+[tool.setuptools.packages.find]
+where = ['src']
+include = ['omnieval*']
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = 'black'
+line_length = 88
+
+[tool.ruff]
+target-version = 'py311'
+line-length = 88
+
+[tool.ruff.lint]
+select = ['E', 'F', 'I', 'N', 'W', 'UP', 'ANN', 'B', 'SIM']
+
+[tool.mypy]
+python_version = '3.11'
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ['tests']
+addopts = '-v --cov=omnieval --cov-report=term-missing'
